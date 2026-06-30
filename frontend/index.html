@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brand Spark — share your vision before our first meeting." />
+  <meta name="theme-color" content="#000000" />
+  <title data-en="Brand Spark" data-ar="Brand Spark">Brand Spark</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Fonts — tech display + SaaS UI + Arabic -->
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="lang-en" data-step="0" data-total-steps="15">
+
+  <!-- ─────────────────────────────────────────
+       LANGUAGE TOGGLE
+  ───────────────────────────────────────── -->
+  <button
+    class="lang-toggle"
+    id="langToggle"
+    aria-label="Switch to Arabic / التبديل إلى العربية"
+    type="button"
+  >
+    <span class="lang-toggle__en">العربية</span>
+    <span class="lang-toggle__ar">English</span>
+  </button>
+
+  <!-- ─────────────────────────────────────────
+       PROGRESS BAR
+  ───────────────────────────────────────── -->
+  <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Form progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       STEP COUNTER
+  ───────────────────────────────────────── -->
+  <div class="step-counter" id="stepCounter" aria-live="polite">
+    <span class="step-counter__current" id="stepCurrent">0</span>
+    <span class="step-counter__sep">/</span>
+    <span class="step-counter__total" id="stepTotal">15</span>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       MAIN FORM CONTAINER
+  ───────────────────────────────────────── -->
+  <main class="form-shell" id="formShell" role="main">
+    <form
+      id="briefForm"
+      class="brief-form"
+      novalidate
+      aria-label="Client branding brief"
+    >
+
+      <!-- ── STEP 0 · WELCOME ─────────────── -->
+      <section
+        class="step"
+        data-step="0"
+        data-required="false"
+        aria-label="Welcome"
+        role="group"
+      >
+        <div class="step__inner step__inner--welcome">
+          <p class="welcome__eyebrow" data-en="Brief" data-ar="ملخص"></p>
+          <h1 class="welcome__title display" data-en="Hi there." data-ar="أهلاً بك."></h1>
+          <p class="welcome__sub" data-en="Let's understand your brand before we meet. This takes about 5 minutes." data-ar="دعنا نفهم علامتك التجارية قبل لقاءنا. سيستغرق هذا حوالي 5 دقائق."></p>
+          <button
+            type="button"
+            class="btn btn--primary btn--start"
+            id="startBtn"
+            aria-label="Start the form"
+            data-en="Start"
+            data-ar="ابدأ"
+          ></button>
+        </div>
+      </section>
+
+      <!-- ── STEP 1 · CLIENT NAME ──────────── -->
+      <section
+        class="step"
+        data-step="1"
+        data-required="true"
+        aria-labelledby="q1-label"
+        role="group"
+      >
+        <div class="step__inner step__inner--hero">
+          <span class="question__index" aria-hidden="true">01</span>
+          <label class="question__label display" id="q1-label" for="clientName"
+            data-en="What is your name?"
+            data-ar="ما اسمك؟"
+          ></label>
+          <p class="question__hint"
+            data-en="So we know who we're speaking with."
+            data-ar="لنعرف مع من نتحدث."
+          ></p>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="clientName"
+              name="clientName"
+              class="field"
+              autocomplete="name"
+              maxlength="120"
+              data-placeholder-en="Your full name…"
+              data-placeholder-ar="اسمك الكامل…"
+              aria-required="true"
+              aria-describedby="q1-error"
+            />
+          </div>
+          <p class="field__error" id="q1-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 2 · PHONE ─────────────────── -->
+      <section
+        class="step"
+        data-step="2"
+        data-field="phone"
+        data-required="true"
+        aria-labelledby="q2-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">02</span>
+          <label class="question__label display" id="q2-label" for="clientPhone"
+            data-en="What's your phone number?"
+            data-ar="ما رقم هاتفك؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Select your country code, then enter your mobile number."
+            data-ar="اختر رمز الدولة، ثم أدخل رقم جوالك."
+          ></p>
+          <div class="input-wrap input-wrap--phone-row">
+            <div class="phone-row">
+              <select
+                id="phoneCountry"
+                name="phoneCountry"
+                class="field field--country"
+                aria-label="Country code"
+              >
+                <option value="+20" selected data-en="Egypt +20" data-ar="مصر +20">Egypt +20</option>
+                <option value="+966" data-en="Saudi Arabia +966" data-ar="السعودية +966">Saudi Arabia +966</option>
+                <option value="+964" data-en="Iraq +964" data-ar="العراق +964">Iraq +964</option>
+                <option value="+971" data-en="United Arab Emirates +971" data-ar="الإمارات +971">United Arab Emirates +971</option>
+                <option value="+965" data-en="Kuwait +965" data-ar="الكويت +965">Kuwait +965</option>
+                <option value="+974" data-en="Qatar +974" data-ar="قطر +974">Qatar +974</option>
+                <option value="+973" data-en="Bahrain +973" data-ar="البحرين +973">Bahrain +973</option>
+                <option value="+968" data-en="Oman +968" data-ar="عمان +968">Oman +968</option>
+                <option value="+967" data-en="Yemen +967" data-ar="اليمن +967">Yemen +967</option>
+                <option value="+962" data-en="Jordan +962" data-ar="الأردن +962">Jordan +962</option>
+                <option value="+961" data-en="Lebanon +961" data-ar="لبنان +961">Lebanon +961</option>
+                <option value="+970" data-en="Palestine +970" data-ar="فلسطين +970">Palestine +970</option>
+                <option value="+963" data-en="Syria +963" data-ar="سوريا +963">Syria +963</option>
+                <option value="+212" data-en="Morocco +212" data-ar="المغرب +212">Morocco +212</option>
+                <option value="+213" data-en="Algeria +213" data-ar="الجزائر +213">Algeria +213</option>
+                <option value="+216" data-en="Tunisia +216" data-ar="تونس +216">Tunisia +216</option>
+                <option value="+218" data-en="Libya +218" data-ar="ليبيا +218">Libya +218</option>
+                <option value="+249" data-en="Sudan +249" data-ar="السودان +249">Sudan +249</option>
+                <option value="+252" data-en="Somalia +252" data-ar="الصومال +252">Somalia +252</option>
+                <option value="+253" data-en="Djibouti +253" data-ar="جيبوتي +253">Djibouti +253</option>
+                <option value="+222" data-en="Mauritania +222" data-ar="موريتانيا +222">Mauritania +222</option>
+                <option value="+269" data-en="Comoros +269" data-ar="جزر القمر +269">Comoros +269</option>
+              </select>
+              <input
+                type="tel"
+                id="clientPhone"
+                name="clientPhone"
+                class="field field--phone"
+                inputmode="tel"
+                autocomplete="tel-national"
+                maxlength="20"
+                data-placeholder-en="5X XXX XXXX"
+                data-placeholder-ar="5X XXX XXXX"
+                aria-required="true"
+                aria-describedby="q2-error"
+              />
+            </div>
+          </div>
+          <p class="field__error" id="q2-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 3 · PROJECT NAME ─────────── -->
+      <section
+        class="step"
+        data-step="3"
+        data-required="true"
+        aria-labelledby="q3-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">03</span>
+          <label class="question__label display" id="q3-label" for="projectName"
+            data-en="What is the name of your project?"
+            data-ar="ما اسم مشروعك؟"
+          ></label>
+          <p class="question__hint"
+            data-en="This could be a brand name, product name, or working title."
+            data-ar="يمكن أن يكون اسم العلامة، اسم المنتج، أو عنوان مبدئي."
+          ></p>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="projectName"
+              name="projectName"
+              class="field"
+              autocomplete="off"
+              maxlength="120"
+              placeholder=""
+              data-placeholder-en="Project Horizon…"
+              data-placeholder-ar="مشروع الأفق…"
+              aria-required="true"
+              aria-describedby="q3-error"
+            />
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q3-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 4 · PROJECT OVERVIEW ─────── -->
+      <section
+        class="step"
+        data-step="4"
+        data-required="true"
+        aria-labelledby="q4-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">04</span>
+          <label class="question__label display" id="q4-label" for="overview"
+            data-en="Give me the short version of your brand."
+            data-ar="أعطني الفكرة المختصرة عن علامتك التجارية."
+          ></label>
+          <p class="question__hint"
+            data-en="Name, industry, offer, and what people should remember first."
+            data-ar="الاسم، القطاع، ما تقدمه، وما يجب أن يتذكره الناس أولاً."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="overview"
+              name="overview"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="the short version…"
+              data-placeholder-ar="النسخة المختصرة…"
+              aria-required="true"
+              aria-describedby="q4-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q4-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 5 · PROBLEM ───────────────── -->
+      <section
+        class="step"
+        data-step="5"
+        data-required="true"
+        aria-labelledby="q5-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">05</span>
+          <label class="question__label display" id="q5-label" for="problem"
+            data-en="What problem does your project solve?"
+            data-ar="ما المشكلة التي يحلها مشروعك؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Describe the pain point or gap in the market your brand addresses."
+            data-ar="صف نقطة الألم أو الفجوة في السوق التي تعالجها علامتك."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="problem"
+              name="problem"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="The problem we solve is…"
+              data-placeholder-ar="المشكلة التي نحلها هي…"
+              aria-required="true"
+              aria-describedby="q5-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q5-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 6 · USP ───────────────────── -->
+      <section
+        class="step"
+        data-step="6"
+        data-required="true"
+        aria-labelledby="q6-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">06</span>
+          <label class="question__label display" id="q6-label" for="usp"
+            data-en="What makes you different from competitors?"
+            data-ar="ما الذي يميزك عن منافسيك؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Your unique edge — a method, philosophy, quality, or audience focus."
+            data-ar="ميزتك الفريدة — طريقة، فلسفة، جودة، أو تركيز على جمهور محدد."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="usp"
+              name="usp"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="We're the only ones who…"
+              data-placeholder-ar="نحن الوحيدون الذين…"
+              aria-required="true"
+              aria-describedby="q6-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q6-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 7 · TARGET AUDIENCE ──────── -->
+      <section
+        class="step"
+        data-step="7"
+        data-required="true"
+        aria-labelledby="q7-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">07</span>
+          <label class="question__label display" id="q7-label" for="audience"
+            data-en="Who is your target audience?"
+            data-ar="من هو جمهورك المستهدف؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Age, lifestyle, values, where they live, what they care about."
+            data-ar="العمر، نمط الحياة، القيم، أماكن إقامتهم، ما يهمونه."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="audience"
+              name="audience"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="Our ideal customer is…"
+              data-placeholder-ar="عميلنا المثالي هو…"
+              aria-required="true"
+              aria-describedby="q7-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q7-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 8 · COMPETITORS ───────────── -->
+      <section
+        class="step"
+        data-step="8"
+        data-required="true"
+        aria-labelledby="q8-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">08</span>
+          <label class="question__label display" id="q8-label" for="competitors"
+            data-en="Who are your competitors?"
+            data-ar="من هم منافسوك؟"
+          ></label>
+          <p class="question__hint"
+            data-en="List brands, products, or people occupying similar space."
+            data-ar="اذكر العلامات أو المنتجات أو الأشخاص الذين يشغلون مساحة مشابهة."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="competitors"
+              name="competitors"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="Brand A, Brand B, and…"
+              data-placeholder-ar="علامة أ، علامة ب، و…"
+              aria-required="true"
+              aria-describedby="q8-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q8-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 9 · BRAND PERSONALITY ────── -->
+      <section
+        class="step"
+        data-step="9"
+        data-required="true"
+        aria-labelledby="q9-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">09</span>
+          <label class="question__label display" id="q9-label" for="personality"
+            data-en="If your brand was a person, how would you describe them?"
+            data-ar="لو كانت علامتك شخصاً، كيف ستصفه؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Think: tone of voice, character traits, how they dress, how they speak."
+            data-ar="فكّر في: نبرة الصوت، سمات الشخصية، كيف يلبس، كيف يتحدث."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="personality"
+              name="personality"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="Sophisticated but warm, like…"
+              data-placeholder-ar="راقٍ لكن دافئ، مثل…"
+              aria-required="true"
+              aria-describedby="q9-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q9-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 10 · ART DIRECTION ─────────── -->
+      <section
+        class="step"
+        data-step="10"
+        data-required="true"
+        aria-labelledby="q10-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">10</span>
+          <label class="question__label display" id="q10-label" for="artDirection"
+            data-en="What feeling should your visual identity communicate?"
+            data-ar="ما الشعور الذي يجب أن تنقله هويتك البصرية؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Moods, references, colors you love or hate, brands you admire visually."
+            data-ar="الأجواء، المراجع، الألوان التي تحبها أو تكرهها، العلامات التي تعجبك بصرياً."
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="artDirection"
+              name="artDirection"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="Think calm, editorial, timeless…"
+              data-placeholder-ar="فكّر في هادئ، افتتاحي، خالد…"
+              aria-required="true"
+              aria-describedby="q10-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q10-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 11 · USAGE ─────────────────── -->
+      <section
+        class="step"
+        data-step="11"
+        data-required="true"
+        aria-labelledby="q11-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">11</span>
+          <label class="question__label display" id="q11-label" for="usage"
+            data-en="Where will your visual identity be used?"
+            data-ar="أين سيتم استخدام هويتك البصرية؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Social media, packaging, website, signage, print, digital ads…"
+            data-ar="وسائل التواصل، التغليف، الموقع، اللافتات، المطبوعات، الإعلانات الرقمية…"
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="usage"
+              name="usage"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="Primarily on Instagram and our website…"
+              data-placeholder-ar="بشكل رئيسي على انستغرام وموقعنا الإلكتروني…"
+              aria-required="true"
+              aria-describedby="q11-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q11-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 12 · EXPECTATIONS ─────────── -->
+      <section
+        class="step"
+        data-step="12"
+        data-required="true"
+        aria-labelledby="q12-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">12</span>
+          <label class="question__label display" id="q12-label" for="expectations"
+            data-en="What do you expect from this branding project?"
+            data-ar="ما الذي تتوقعه من مشروع التصميم هذا؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Logo, brand guidelines, full identity system, packaging, illustrations…"
+            data-ar="شعار، دليل هوية، نظام هوية كامل، تغليف، رسوم توضيحية…"
+          ></p>
+          <div class="input-wrap">
+            <textarea
+              id="expectations"
+              name="expectations"
+              class="field field--textarea"
+              maxlength="600"
+              rows="4"
+              data-placeholder-en="I'm expecting a complete identity including…"
+              data-placeholder-ar="أتوقع هوية متكاملة تشمل…"
+              aria-required="true"
+              aria-describedby="q12-error"
+            ></textarea>
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q12-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 13 · DEADLINE ─────────────── -->
+      <section
+        class="step"
+        data-step="13"
+        data-required="true"
+        aria-labelledby="q13-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">13</span>
+          <label class="question__label display" id="q13-label" for="deadline"
+            data-en="When do you need this ready?"
+            data-ar="متى تحتاج هذا جاهزاً؟"
+          ></label>
+          <p class="question__hint"
+            data-en="A rough deadline helps us plan resources and priority."
+            data-ar="تاريخ تقريبي يساعدنا في تخطيط الموارد والأولوية."
+          ></p>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="deadline"
+              name="deadline"
+              class="field"
+              autocomplete="off"
+              maxlength="120"
+              data-placeholder-en="End of Q3, October 2025…"
+              data-placeholder-ar="نهاية الربع الثالث، أكتوبر 2025…"
+              aria-required="true"
+              aria-describedby="q13-error"
+            />
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q13-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 14 · BUDGET ───────────────── -->
+      <section
+        class="step"
+        data-step="14"
+        data-required="true"
+        aria-labelledby="q14-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">14</span>
+          <label class="question__label display" id="q14-label" for="budget"
+            data-en="What is your estimated budget?"
+            data-ar="ما ميزانيتك التقديرية؟"
+          ></label>
+          <p class="question__hint"
+            data-en="Being honest about budget lets us propose the right scope for you."
+            data-ar="الصراحة بشأن الميزانية تتيح لنا اقتراح النطاق المناسب لك."
+          ></p>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="budget"
+              name="budget"
+              class="field"
+              autocomplete="off"
+              maxlength="120"
+              data-placeholder-en="$2,000 – $5,000 USD…"
+              data-placeholder-ar="٢٠٠٠ – ٥٠٠٠ دولار أمريكي…"
+              aria-required="true"
+              aria-describedby="q14-error"
+            />
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q14-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── STEP 15 · CLIENT EMAIL ─────────── -->
+      <section
+        class="step"
+        data-step="15"
+        data-required="true"
+        aria-labelledby="q15-label"
+        role="group"
+      >
+        <div class="step__inner">
+          <span class="question__index" aria-hidden="true">15</span>
+          <label class="question__label display" id="q15-label" for="clientEmail"
+            data-en="What's your email address?"
+            data-ar="ما عنوان بريدك الإلكتروني؟"
+          ></label>
+          <p class="question__hint"
+            data-en="We'll send a confirmation copy of this brief to your inbox."
+            data-ar="سنرسل لك نسخة تأكيد من هذا الملخص إلى بريدك الإلكتروني."
+          ></p>
+          <div class="input-wrap">
+            <input
+              type="email"
+              id="clientEmail"
+              name="clientEmail"
+              class="field"
+              autocomplete="email"
+              maxlength="200"
+              data-placeholder-en="you@company.com"
+              data-placeholder-ar="أنت@شركة.com"
+              aria-required="true"
+              aria-describedby="q15-error"
+            />
+            <span class="field__focus-line" aria-hidden="true"></span>
+          </div>
+          <p class="field__error" id="q15-error" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+    </form><!-- /brief-form -->
+
+    <!-- ── THANK YOU (replaces form after submit) ── -->
+    <section
+      class="success-screen"
+      id="successScreen"
+      hidden
+      tabindex="-1"
+      aria-live="polite"
+      role="status"
+    >
+      <div class="success-card success-card--inflow">
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <h1
+          class="success-title display"
+          data-en="Thank you."
+          data-ar="شكراً لك."
+        ></h1>
+
+        <div class="success-sub">
+          <p
+            class="success-sub__line"
+            data-en="Your responses have been successfully submitted."
+            data-ar="تم إرسال إجاباتك بنجاح."
+          ></p>
+          <p
+            class="success-sub__line"
+            data-en="We'll review your brief and get back to you soon."
+            data-ar="سنراجع ملخصك ونتواصل معك قريباً."
+          ></p>
+        </div>
+
+        <p class="success-id" id="successSubmissionId" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─────────────────────────────────────────
+       NAVIGATION CONTROLS
+  ───────────────────────────────────────── -->
+  <nav class="form-nav" id="formNav" aria-label="Step navigation" hidden>
+    <button
+      type="button"
+      class="btn btn--ghost"
+      id="backBtn"
+      aria-label="Go to previous step"
+      data-en="Back"
+      data-ar="السابق"
+    ></button>
+
+    <div class="form-nav__primary">
+      <button
+        type="button"
+        class="btn btn--primary"
+        id="nextBtn"
+        aria-label="Go to next step"
+        data-en="Next"
+        data-ar="التالي"
+        disabled
+      ></button>
+
+      <button
+        type="button"
+        class="btn btn--primary btn--submit"
+        id="submitBtn"
+        aria-label="Submit your brief"
+        data-en="Submit"
+        data-ar="إرسال"
+        hidden
+      ></button>
+    </div>
+  </nav>
+
+  <!-- ─────────────────────────────────────────
+       LOADING OVERLAY
+  ───────────────────────────────────────── -->
+  <div class="loading-overlay" id="loadingOverlay" aria-hidden="true" role="status" aria-label="Submitting your brief">
+    <div class="loading-spinner" aria-hidden="true">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="2" stroke-dasharray="80 40" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="loading-text" data-en="Sending your brief…" data-ar="جاري إرسال ملخصك…"></p>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       TOAST NOTIFICATIONS
+  ───────────────────────────────────────── -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Script -->
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

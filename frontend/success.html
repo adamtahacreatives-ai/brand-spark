@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Brand Spark</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="lang-en">
+
+  <main class="success-shell" role="main">
+    <div class="success-card">
+
+      <!-- Icon -->
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <!-- Title -->
+      <h1 class="success-title serif" id="successTitle">Thank You.</h1>
+
+      <!-- Subtitle -->
+      <p class="success-sub" id="successSub">
+        Your brief has been received. We'll review everything and reach out to
+        <strong id="clientNameDisplay">you</strong> shortly.
+      </p>
+
+      <!-- Submission ID -->
+      <p class="success-id" id="submissionId"></p>
+
+      <!-- Actions -->
+      <div class="success-actions">
+        <a href="/" class="btn btn--ghost" id="homeBtn">Return home</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id     = params.get('id')   || '';
+      const name   = params.get('name') || '';
+      const lang   = localStorage.getItem('brief_lang') || 'en';
+
+      // Apply language
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.body.classList.add('lang-' + lang);
+
+      const nameEl = document.getElementById('clientNameDisplay');
+      const idEl   = document.getElementById('submissionId');
+      const titleEl= document.getElementById('successTitle');
+      const subEl  = document.getElementById('successSub');
+      const homeBtn= document.getElementById('homeBtn');
+
+      if (lang === 'ar') {
+        titleEl.textContent = 'شكراً لك.';
+        homeBtn.textContent = 'العودة للرئيسية';
+        if (name) {
+          subEl.innerHTML = 'تم استلام ملخصك. سنراجع كل شيء ونتواصل مع <strong>' +
+            escapeHtml(name) + '</strong> قريباً.';
+        } else {
+          subEl.textContent = 'تم استلام ملخصك. سنتواصل معك قريباً.';
+        }
+      } else {
+        if (name && nameEl) {
+          nameEl.textContent = escapeHtml(name);
+        }
+      }
+
+      if (id && idEl) {
+        idEl.textContent = 'Submission ID: ' + id;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    })();
+  </script>
+
+</body>
+</html>
